@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planificando el Cambio — Diagnóstico Individual</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root{
+    --paper: #F2F4EE;
+    --paper-2: #E8ECE3;
+    --ink: #1E2A26;
+    --ink-soft: #4A5A54;
+    --teal: #26534A;
+    --teal-deep: #1A3A33;
+    --ochre: #C98A2C;
+    --ochre-soft: #E9C98A;
+    --line: rgba(30,42,38,0.14);
+    --card: #FCFBF8;
+  }
+
+  *{ box-sizing: border-box; }
+  body{
+    margin:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height:1.5;
+  }
+  .wrap{ max-width: 880px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* HERO */
+  .hero{
+    background: linear-gradient(180deg, var(--teal-deep) 0%, var(--teal) 100%);
+    color: #F2F4EE;
+    padding: 56px 24px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-inner{ max-width: 880px; margin: 0 auto; position:relative; z-index:2; }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ochre-soft);
+    margin-bottom: 14px;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.08;
+    margin: 0 0 14px;
+    max-width: 620px;
+  }
+  h1 em{ font-style: italic; font-weight: 300; color: var(--ochre-soft); }
+  .hero p.sub{
+    max-width: 560px;
+    font-size: 16px;
+    color: #D7DFD9;
+    margin: 0;
+  }
+
+  .compass{
+    position:absolute;
+    right: -40px;
+    top: -30px;
+    width: 280px;
+    height: 280px;
+    opacity: 0.9;
+    z-index:1;
+  }
+
+  .stages{
+    display:flex;
+    gap: 10px;
+    margin-top: 34px;
+    flex-wrap: wrap;
+  }
+  .stage{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: #C7D2CB;
+    border: 1px solid rgba(242,244,238,0.25);
+    border-radius: 999px;
+    padding: 6px 14px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .stage .n{ color: var(--ochre-soft); font-weight:600; }
+  .stage.active{ background: rgba(201,138,44,0.18); border-color: var(--ochre); color: #F2F4EE; }
+
+  /* FORM CARD */
+  .card{
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    margin-top: -34px;
+    position: relative;
+    z-index: 3;
+    padding: 36px;
+    box-shadow: 0 18px 40px rgba(26,58,51,0.10);
+  }
+  .section-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin: 28px 0 10px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .section-label:first-child{ margin-top:0; }
+  .section-label::after{
+    content:'';
+    flex:1;
+    height:1px;
+    background: var(--line);
+  }
+  label{
+    display:block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .hint{
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin: -3px 0 8px;
+  }
+  input[type=text], input[type=date], textarea{
+    width:100%;
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size: 14.5px;
+    padding: 11px 13px;
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    resize: vertical;
+    margin-bottom: 18px;
+  }
+  textarea{ min-height: 88px; }
+  input:focus, textarea:focus{
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(38,83,74,0.12);
+  }
+  .row2{ display:grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .btn{
+    font-family:'IBM Plex Sans', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 13px 26px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-primary{
+    background: var(--ochre);
+    color: #1E2A26;
+  }
+  .btn-primary:hover{ transform: translateY(-1px); box-shadow: 0 6px 16px rgba(201,138,44,0.35); }
+  .btn-primary:disabled{ opacity:0.55; cursor:not-allowed; transform:none; box-shadow:none; }
+  .btn-ghost{
+    background: transparent;
+    color: var(--teal);
+    border: 1.5px solid var(--line);
+  }
+
+  .actions{ display:flex; justify-content: space-between; align-items:center; margin-top: 30px; }
+  .status{ font-size: 13px; color: var(--ink-soft); font-family:'IBM Plex Mono', monospace; }
+
+  /* CONFIRMATION */
+  .confirm{
+    display:none;
+    text-align:center;
+    padding: 50px 20px;
+  }
+  .confirm .mark{
+    width: 64px; height:64px; border-radius:50%;
+    background: var(--teal);
+    display:flex; align-items:center; justify-content:center;
+    margin: 0 auto 20px;
+  }
+  .confirm h2{ font-family:'Fraunces', serif; font-size: 26px; margin: 0 0 10px; }
+  .confirm p{ color: var(--ink-soft); max-width: 420px; margin: 0 auto; }
+
+  /* TEACHER PANEL TRIGGER */
+  .panel-link{
+    text-align:center;
+    margin-top: 26px;
+  }
+  .panel-link button{
+    background:none; border:none; color: var(--ink-soft);
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12px; text-decoration: underline;
+    cursor:pointer;
+  }
+
+  /* MODAL */
+  .modal-overlay{
+    display:none;
+    position: fixed; inset:0;
+    background: rgba(26,58,51,0.55);
+    z-index: 50;
+    align-items:center; justify-content:center;
+    padding: 20px;
+  }
+  .modal{
+    background: var(--card);
+    border-radius: 14px;
+    max-width: 960px; width:100%;
+    max-height: 85vh; overflow:auto;
+    padding: 32px;
+  }
+  .modal h3{ font-family:'Fraunces', serif; margin-top:0; }
+  table{ width:100%; border-collapse: collapse; font-size: 13px; margin-top: 16px; }
+  th, td{ text-align:left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th{ font-family:'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-soft); }
+  .pw-gate{ display:flex; gap:10px; }
+  .pw-gate input{ margin-bottom:0; }
+  .empty-note{ color: var(--ink-soft); font-size: 14px; padding: 20px 0; }
+
+  @media (max-width: 600px){
+    .row2{ grid-template-columns: 1fr; }
+    .card{ padding: 24px 18px; }
+    .compass{ display:none; }
+  }
+
+  /* EXAMPLES BANK */
+  .examples-card{ margin-top: -34px; }
+  .examples-head{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .examples-head h3{ font-family:'Fraunces', serif; font-size: 20px; margin:0; font-weight:600; }
+  .examples-toggle{
+    background:none; border:none; color: var(--teal); font-family:'IBM Plex Mono', monospace;
+    font-size: 12px; text-decoration: underline; cursor:pointer;
+  }
+  .cat-label{
+    font-family:'IBM Plex Mono', monospace; font-size: 11px; letter-spacing:0.08em;
+    text-transform: uppercase; color: var(--ink-soft); margin: 20px 0 10px;
+  }
+  .cat-label:first-of-type{ margin-top: 14px; }
+  .chip-grid{ display:flex; flex-wrap: wrap; gap: 8px; }
+  .chip{
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 9px 13px;
+    font-size: 13px;
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s ease, border-color 0.15s ease;
+    max-width: 100%;
+  }
+  .chip:hover{ background: var(--ochre-soft); border-color: var(--ochre); }
+  .examples-body{ display:none; }
+  .examples-body.open{ display:block; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Modelos y Técnicas de Intervención Psicosocial</div>
+    <h1>Planificando el cambio: <em>del diagnóstico</em> a la acción</h1>
+    <p class="sub">Fase individual. Identifica una problemática social relevante en tu entorno y documenta tu hallazgo antes de llevarlo al trabajo en grupo.</p>
+    <div class="stages">
+      <div class="stage active"><span class="n">01</span> Observar</div>
+      <div class="stage"><span class="n">02</span> Diagnosticar</div>
+      <div class="stage"><span class="n">03</span> Compartir en grupo</div>
+      <div class="stage"><span class="n">04</span> Actuar</div>
+    </div>
+  </div>
+  <svg class="compass" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="86" fill="none" stroke="rgba(242,244,238,0.18)" stroke-width="1"/>
+    <circle cx="100" cy="100" r="60" fill="none" stroke="rgba(242,244,238,0.14)" stroke-width="1"/>
+    <g stroke="rgba(242,244,238,0.35)" stroke-width="1">
+      <line x1="100" y1="8" x2="100" y2="24"/>
+      <line x1="100" y1="176" x2="100" y2="192"/>
+      <line x1="8" y1="100" x2="24" y2="100"/>
+      <line x1="176" y1="100" x2="192" y2="100"/>
+    </g>
+    <path d="M100,100 L100,34 L94,50 M100,34 L106,50" fill="none" stroke="#E9C98A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="100" cy="100" r="5" fill="#E9C98A"/>
+    <text x="100" y="150" text-anchor="middle" fill="#C7D2CB" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1">ACCIÓN</text>
+  </svg>
+</div>
+
+<div class="wrap">
+  <div class="card examples-card">
+    <div class="examples-head">
+      <h3>Banco de inspiración: problemáticas sociales</h3>
+      <button class="examples-toggle" id="toggleExamples">Ver ejemplos</button>
+    </div>
+    <p class="hint" style="margin-top:6px;">Toca una tarjeta para usarla como punto de partida (puedes editarla libremente). Elige algo real, verificable y que te importe.</p>
+    <div class="examples-body" id="examplesBody">
+
+      <div class="cat-label">Migración y desplazamiento</div>
+      <div class="chip-grid">
+        <button type="button" class="chip" data-titulo="Xenofobia hacia la migración venezolana en Ecuador" data-contexto="Barrios y centros de salud/educación en ciudades ecuatorianas receptoras de población migrante venezolana.">Xenofobia hacia migrantes venezolanos en Ecuador</button>
+        <button type="button" class="chip" data-titulo="Niños migrantes no acompañados en rutas de tránsito" data-contexto="Rutas migratorias como el Tapón del Darién y corredores de tránsito hacia el norte.">Niños migrantes no acompañados (Darién)</button>
+        <button type="button" class="chip" data-titulo="Desplazamiento de comunidades costeras por el aumento del nivel del mar" data-contexto="Comunidades costeras ecuatorianas vulnerables a erosión e inundación.">Desplazados climáticos en zonas costeras</button>
+      </div>
+
+      <div class="cat-label">Violencia</div>
+      <div class="chip-grid">
+        <button type="button" class="chip" data-titulo="Feminicidios y violencia de género" data-contexto="Contexto urbano ecuatoriano, con foco en un barrio, sector o grupo etario específico.">Feminicidios y violencia de género</button>
+        <button type="button" class="chip" data-titulo="Reclutamiento de adolescentes por bandas y economías ilícitas" data-contexto="Sectores urbanos vulnerables con presencia de grupos delictivos organizados.">Reclutamiento de adolescentes por bandas</button>
+        <button type="button" class="chip" data-titulo="Trata de personas con fines de explotación sexual o laboral" data-contexto="Zonas fronterizas o de alta movilidad migratoria.">Trata de personas</button>
+      </div>
+
+      <div class="cat-label">Salud mental y consumo</div>
+      <div class="chip-grid">
+        <button type="button" class="chip" data-titulo="Suicidio adolescente asociado al uso excesivo de redes sociales" data-contexto="Estudiantes de secundaria en entornos urbanos con alta exposición digital.">Suicidio adolescente y redes sociales</button>
+        <button type="button" class="chip" data-titulo="Consumo de drogas sintéticas en jóvenes urbanos" data-contexto="Jóvenes de zonas urbanas con acceso a sustancias sintéticas emergentes.">Consumo de drogas sintéticas en jóvenes</button>
+        <button type="button" class="chip" data-titulo="Aislamiento social y adicción a plataformas digitales pospandemia" data-contexto="Adolescentes y jóvenes tras el confinamiento por COVID-19.">Aislamiento social y adicción digital</button>
+      </div>
+
+      <div class="cat-label">Exclusión y discriminación</div>
+      <div class="chip-grid">
+        <button type="button" class="chip" data-titulo="Discriminación hacia personas LGBTQ+ en contextos rurales" data-contexto="Comunidades rurales con fuerte influencia religiosa o tradicional.">Discriminación hacia personas LGBTQ+</button>
+        <button type="button" class="chip" data-titulo="Exclusión educativa de personas con discapacidad" data-contexto="Zonas rurales con escasa infraestructura de educación inclusiva.">Exclusión educativa por discapacidad</button>
+        <button type="button" class="chip" data-titulo="Racismo y marginación de comunidades indígenas o afroecuatorianas" data-contexto="Territorios indígenas o afrodescendientes con acceso limitado a servicios.">Racismo hacia comunidades indígenas/afro</button>
+      </div>
+
+      <div class="cat-label">Otros llamativos</div>
+      <div class="chip-grid">
+        <button type="button" class="chip" data-titulo="Abandono y soledad no deseada en adultos mayores" data-contexto="Asilos, centros geriátricos o adultos mayores que viven solos en la comunidad.">Abandono de adultos mayores</button>
+        <button type="button" class="chip" data-titulo="Trabajo infantil en minería artesanal o comercio informal" data-contexto="Zonas mineras o mercados populares con presencia de menores trabajando.">Trabajo infantil</button>
+        <button type="button" class="chip" data-titulo="Bullying y ciberacoso escolar" data-contexto="Instituciones educativas de nivel secundario.">Bullying y ciberacoso escolar</button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card" id="formCard">
+    <form id="diagForm">
+
+      <div class="section-label">Datos del estudiante</div>
+      <div class="row2">
+        <div>
+          <label for="nombre">Nombre completo</label>
+          <input type="text" id="nombre" required>
+        </div>
+        <div>
+          <label for="codigo">Código / cédula</label>
+          <input type="text" id="codigo" required>
+        </div>
+      </div>
+      <div class="row2">
+        <div>
+          <label for="paralelo">Paralelo / grupo de clase</label>
+          <input type="text" id="paralelo">
+        </div>
+        <div>
+          <label for="fecha">Fecha</label>
+          <input type="date" id="fecha" required>
+        </div>
+      </div>
+
+      <div class="section-label">La problemática</div>
+      <label for="titulo">Título de la problemática identificada</label>
+      <input type="text" id="titulo" placeholder="Ej: Deserción escolar en adolescentes del sector..." required>
+
+      <label for="contexto">Contexto: ¿dónde la observas y a quién afecta?</label>
+      <textarea id="contexto" required></textarea>
+
+      <label for="descripcion">Descripción del problema (qué está pasando, con datos si es posible)</label>
+      <textarea id="descripcion" required></textarea>
+
+      <div class="section-label">Análisis</div>
+      <label for="poblacion">Población afectada</label>
+      <textarea id="poblacion" required></textarea>
+
+      <label for="causas">Causas identificadas</label>
+      <textarea id="causas" required></textarea>
+
+      <label for="consecuencias">Consecuencias / impacto observado</label>
+      <textarea id="consecuencias" required></textarea>
+
+      <label for="actores">Actores clave involucrados (instituciones, líderes, organizaciones)</label>
+      <textarea id="actores"></textarea>
+
+      <div class="section-label">Cierre</div>
+      <label for="fuentes">Fuentes consultadas</label>
+      <div class="hint">Noticias, MSP/INEC, observación directa, entrevistas, etc.</div>
+      <textarea id="fuentes"></textarea>
+
+      <label for="reflexion">Reflexión personal: posible línea de acción inicial</label>
+      <textarea id="reflexion" required></textarea>
+
+      <div class="actions">
+        <span class="status" id="statusMsg"></span>
+        <button type="submit" class="btn btn-primary" id="submitBtn">Enviar hallazgo</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card confirm" id="confirmCard">
+    <div class="mark">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#F2F4EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h2>Hallazgo registrado</h2>
+    <p>Tu diagnóstico individual quedó guardado. En la siguiente sesión lo compartirás con tu grupo para construir el plan de intervención.</p>
+  </div>
+
+  <div class="panel-link"><button id="openPanel">Panel docente</button></div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div id="pwStep">
+      <h3>Panel docente</h3>
+      <p class="hint">Ingresa la contraseña para ver los hallazgos enviados.</p>
+      <div class="pw-gate">
+        <input type="text" id="pwInput" placeholder="Contraseña">
+        <button class="btn btn-primary" id="pwSubmit">Entrar</button>
+        <button class="btn btn-ghost" id="pwCancel">Cerrar</button>
+      </div>
+      <p class="status" id="pwError" style="color:#b5563b;"></p>
+    </div>
+    <div id="dataStep" style="display:none;">
+      <h3>Hallazgos recibidos</h3>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <span class="hint" id="countMsg"></span>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-ghost" id="exportCsv">Exportar CSV</button>
+          <button class="btn btn-ghost" id="closePanel">Cerrar</button>
+        </div>
+      </div>
+      <div id="tableWrap"><p class="empty-note">Cargando...</p></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ===================== CONFIGURACIÓN =====================
+  // Reemplaza SCRIPT_URL con la URL de tu Google Apps Script Web App
+  // (Extensiones > Apps Script > Implementar > Nueva implementación > Aplicación web)
+  // El script debe exponer doGet() (devuelve JSON con todos los registros)
+  // y doPost() (agrega una fila a la hoja).
+  const CONFIG = {
+    SCRIPT_URL: "PON_AQUI_TU_URL_DE_GOOGLE_APPS_SCRIPT",
+    PANEL_PASSWORD: "palma2025"
+  };
+  // ===========================================================
+
+  document.getElementById('fecha').valueAsDate = new Date();
+
+  const toggleBtn = document.getElementById('toggleExamples');
+  const examplesBody = document.getElementById('examplesBody');
+  toggleBtn.addEventListener('click', () => {
+    examplesBody.classList.toggle('open');
+    toggleBtn.textContent = examplesBody.classList.contains('open') ? 'Ocultar ejemplos' : 'Ver ejemplos';
+  });
+
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.getElementById('titulo').value = chip.dataset.titulo || '';
+      document.getElementById('contexto').value = chip.dataset.contexto || '';
+      document.getElementById('titulo').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.getElementById('titulo').focus();
+    });
+  });
+
+  const form = document.getElementById('diagForm');
+  const statusMsg = document.getElementById('statusMsg');
+  const submitBtn = document.getElementById('submitBtn');
+
+  function localKey(){ return 'planificando_cambio_hallazgos'; }
+
+  function saveLocal(record){
+    const existing = JSON.parse(localStorage.getItem(localKey()) || '[]');
+    existing.push(record);
+    localStorage.setItem(localKey(), JSON.stringify(existing));
+  }
+
+  async function sendToSheet(record){
+    if(!CONFIG.SCRIPT_URL || CONFIG.SCRIPT_URL.includes('PON_AQUI')){
+      return { ok:false, reason:'no-config' };
+    }
+    try{
+      await fetch(CONFIG.SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify(record)
+      });
+      return { ok:true };
+    }catch(e){
+      return { ok:false, reason: e.message };
+    }
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    statusMsg.textContent = 'Enviando...';
+
+    const record = {
+      timestamp: new Date().toISOString(),
+      nombre: document.getElementById('nombre').value,
+      codigo: document.getElementById('codigo').value,
+      paralelo: document.getElementById('paralelo').value,
+      fecha: document.getElementById('fecha').value,
+      titulo: document.getElementById('titulo').value,
+      contexto: document.getElementById('contexto').value,
+      descripcion: document.getElementById('descripcion').value,
+      poblacion: document.getElementById('poblacion').value,
+      causas: document.getElementById('causas').value,
+      consecuencias: document.getElementById('consecuencias').value,
+      actores: document.getElementById('actores').value,
+      fuentes: document.getElementById('fuentes').value,
+      reflexion: document.getElementById('reflexion').value
+    };
+
+    saveLocal(record);
+    const result = await sendToSheet(record);
+
+    document.getElementById('formCard').style.display = 'none';
+    document.getElementById('confirmCard').style.display = 'block';
+
+    if(!result.ok){
+      statusMsg.textContent = 'Guardado localmente (configura la hoja de cálculo para centralizar envíos).';
+    }
+    submitBtn.disabled = false;
+  });
+
+  // ===================== PANEL DOCENTE =====================
+  const overlay = document.getElementById('modalOverlay');
+  const pwStep = document.getElementById('pwStep');
+  const dataStep = document.getElementById('dataStep');
+
+  document.getElementById('openPanel').onclick = () => {
+    overlay.style.display = 'flex';
+    pwStep.style.display = 'block';
+    dataStep.style.display = 'none';
+    document.getElementById('pwInput').value = '';
+    document.getElementById('pwError').textContent = '';
+  };
+  document.getElementById('pwCancel').onclick = () => overlay.style.display = 'none';
+  document.getElementById('closePanel').onclick = () => overlay.style.display = 'none';
+
+  document.getElementById('pwSubmit').onclick = async () => {
+    const val = document.getElementById('pwInput').value;
+    if(val !== CONFIG.PANEL_PASSWORD){
+      document.getElementById('pwError').textContent = 'Contraseña incorrecta.';
+      return;
+    }
+    pwStep.style.display = 'none';
+    dataStep.style.display = 'block';
+    await loadData();
+  };
+
+  async function loadData(){
+    const tableWrap = document.getElementById('tableWrap');
+    tableWrap.innerHTML = '<p class="empty-note">Cargando...</p>';
+    let records = [];
+
+    if(CONFIG.SCRIPT_URL && !CONFIG.SCRIPT_URL.includes('PON_AQUI')){
+      try{
+        const res = await fetch(CONFIG.SCRIPT_URL);
+        const data = await res.json();
+        records = Array.isArray(data) ? data : (data.records || []);
+      }catch(e){
+        // fallback a local si falla la hoja
+      }
+    }
+
+    if(records.length === 0){
+      records = JSON.parse(localStorage.getItem(localKey()) || '[]');
+    }
+
+    document.getElementById('countMsg').textContent = records.length + ' hallazgo(s) registrados';
+
+    if(records.length === 0){
+      tableWrap.innerHTML = '<p class="empty-note">Aún no hay hallazgos registrados.</p>';
+      return;
+    }
+
+    let html = '<table><thead><tr><th>Fecha</th><th>Estudiante</th><th>Código</th><th>Problemática</th><th>Población afectada</th><th>Causas</th></tr></thead><tbody>';
+    records.forEach(r => {
+      html += `<tr>
+        <td>${r.fecha || ''}</td>
+        <td>${r.nombre || ''}</td>
+        <td>${r.codigo || ''}</td>
+        <td>${r.titulo || ''}</td>
+        <td>${(r.poblacion || '').slice(0,80)}</td>
+        <td>${(r.causas || '').slice(0,80)}</td>
+      </tr>`;
+    });
+    html += '</tbody></table>';
+    tableWrap.innerHTML = html;
+    window._lastRecords = records;
+  }
+
+  document.getElementById('exportCsv').onclick = () => {
+    const records = window._lastRecords || [];
+    if(records.length === 0) return;
+    const cols = ['timestamp','nombre','codigo','paralelo','fecha','titulo','contexto','descripcion','poblacion','causas','consecuencias','actores','fuentes','reflexion'];
+    let csv = cols.join(',') + '\n';
+    records.forEach(r => {
+      csv += cols.map(c => '"' + String(r[c] || '').replace(/"/g,'""') + '"').join(',') + '\n';
+    });
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'hallazgos_planificando_el_cambio.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+</script>
+
+</body>
+</html>
